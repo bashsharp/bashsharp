@@ -67,6 +67,10 @@ func bashVersionLine() string {
 	return bashVersion
 }
 
+// VersionBanner returns the one-line version banner printed as line 1 of
+// `--version`, so other front doors print the identical line.
+func VersionBanner() string { return versionBanner() }
+
 func versionBanner() string {
 	prefix := VersionProduct
 	if VersionCompatibility != "" {

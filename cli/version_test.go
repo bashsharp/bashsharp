@@ -169,3 +169,9 @@ func TestBashVersionVarOmitsReleaseStamp(t *testing.T) {
 		}
 	}
 }
+
+func TestVersionBannerExported(t *testing.T) {
+	if VersionBanner() != versionBanner() {
+		t.Fatalf("VersionBanner() = %q, want %q", VersionBanner(), versionBanner())
+	}
+}
