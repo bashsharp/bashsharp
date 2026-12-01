@@ -12,7 +12,7 @@ Go reaches Bash# on three surfaces, and the rows say which one they are about:
 
 Status: `supported` matches Go and is proven; `limited` works with a stated difference; `gap` is not shipped (a defect or a missing feature, with a workaround); `excluded` is refused by design.
 
-26 rows: 12 supported, 3 limited, 4 gap, 7 excluded.
+32 rows: 19 supported, 3 limited, 3 gap, 7 excluded.
 
 ## Mixed
 
@@ -29,12 +29,18 @@ Status: `supported` matches Go and is proven; `limited` works with a stated diff
 | M09 | If statements | IfStmt between shell commands | gap | Top-level Go control-flow blocks are not shipped; they work inside a typed func body | Move the block into a func and call it (bashsharp-tour 03-go/02-funcs), or run the code as a package-led Go unit | `` `}` can only be used to close a block `` | `M09.bsh` |
 | M10 | For statements | RangeClause in a func body | gap | A range loop in a mixed-text func body is not accepted; counted for loops are | Use an indexed for loop, or a package-led Go unit or Go island | `for condition must be a scalar expression` | `M10.bsh` |
 | M11 | Type parameter declarations | TypeConstraint with a union (int \| float64) | gap | Union constraints are rejected at the declaration | Constrain with any or comparable, or use a package-led Go unit or Go island | `` syntax error near unexpected token `float64]' `` | `M11.bsh` |
-| M12 | Selectors | SelectorExpr on a struct value bound at the top level | gap | A typed function that returns a field of a struct parameter yields the selector text (j.ID) instead of the value. A defect, not a design choice | Use a package-led Go unit (U01) or a Go island, where struct values and methods work |  | `M12.bsh` |
+| M12 | Selectors | SelectorExpr on a struct value bound at the top level | supported | A field read of a struct value, including inside a typed function or method body, yields the field value |  |  | `M12.bsh` |
 | M13 | Type declarations | TypeDecl (type NAME TYPE) | limited | type NAME TYPE is always a Go declaration in the dialect, so the shell builtin form with two operands now reports an undefined type | command type foo bar (explicit builtin) | `undefined type: bar` | `M13.bsh` |
 | M14 | Comments | Unquoted // at the start of a word | limited | // begins a comment in mixed text even after a shell command; http://x and quoted words stay literal | Quote the word: "//path" |  | `M14.bsh` |
 | M15 | Source file | PackageClause after the first statement | excluded | A package clause starts a whole Go compilation unit; it is not a declaration inside a script | Start the file with package (a Go unit), or put the program in a .go file, a ~~~go fence or embed go | `package must begin a Go compilation unit` | `M15.bsh` |
 | M16 | Import declarations | ImportSpec with a raw-string path | excluded | Backquotes are shell command substitution at a mixed start site | Use a double-quoted import path | `invalid import statement; use command import` | `M16.bsh` |
 | M17 | Import declarations | import "C" (cgo) | excluded | cgo needs a C toolchain and native ABI outside the mixed evaluator | Put the C source in a ~~~c island, or use a Go unit with a cgo preamble | `no authenticated package-scoped cgo metadata` | `M17.bsh` |
+| M18 | Method declarations | FuncDecl with receiver; SelectorExpr in a binary expression | supported | A method body that computes from a receiver field returns the number, not source text |  |  | `M18.bsh` |
+| M19 | Index expressions | IndexExpr read out of range in a func body | supported | An out-of-range index read is refused with a positioned diagnostic and non-zero status; it never binds the source text |  | `BASHPP-ECOLLECTION-BOUNDS` | `M19.bsh` |
+| M20 | Composite literals | CompositeLit as an unspaced call argument | supported | []int{1,2,3} passed directly to a call is the slice value, as when bound first |  |  | `M20.bsh` |
+| M21 | Arithmetic operators | QUO on integer operands | supported | Integer division truncates in constants, typed variables, parameters and returns; the result is an int, as in Go |  |  | `M21.bsh` |
+| M22 | Calls | CallExpr with an undeclared callee | supported | A short declaration whose callee does not exist is refused with a positioned diagnostic and non-zero status; the source text is never bound |  | `BASHPP-ECALL-UNDEFINED` | `M22.bsh` |
+| M23 | Calls | CallExpr whose callee declaration was refused | supported | After a declaration is refused (here a non-exhaustive enum switch) a call to it is refused too, not bound as text |  | `BASHPP-ECALL-UNDEFINED` | `M23.bsh` |
 
 ## Unit
 
