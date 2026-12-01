@@ -62,6 +62,8 @@ github.com/qiangli/bash v0.0.0-20261201001913-380c765397ae h1:g2ZqSmmmlUkf32R7WR
 github.com/qiangli/bash v0.0.0-20261201001913-380c765397ae/go.mod h1:ym1L5z/YyX0/X22h8TjjRIU2+qJyHwWHlBcKR/+CX2w=
 github.com/qiangli/bash v0.0.0-20261201010301-97c06b8b4284 h1:iOas15nmvhMMJ6zXJhp2BvWt+MGTEHMBSnwu8Frry+c=
 github.com/qiangli/bash v0.0.0-20261201010301-97c06b8b4284/go.mod h1:ym1L5z/YyX0/X22h8TjjRIU2+qJyHwWHlBcKR/+CX2w=
+github.com/qiangli/bash v0.0.0-20261201011819-c783d4052062 h1:qorIEuyHJQ7fA9MxJER51KA76IioUSXSHiYPi8SiXVM=
+github.com/qiangli/bash v0.0.0-20261201011819-c783d4052062/go.mod h1:ym1L5z/YyX0/X22h8TjjRIU2+qJyHwWHlBcKR/+CX2w=
 github.com/qiangli/coreutils v0.0.0-20261126163007-96e079612fa5 h1:XElgPDXweUzJvMv0R+DHA2XiyILCqby9RL3F5Bsj2fQ=
 github.com/qiangli/coreutils v0.0.0-20261126163007-96e079612fa5/go.mod h1:OE/QBDaSHfKcSbynd5TRwF9fBia/+jwzUlH2+1qIJww=
 github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261126163007-96e079612fa5 h1:ooQKtXfVK4KWta/SoZerb6gLB3U7vDiIPfWNT7ITTsM=
