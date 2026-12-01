@@ -44,7 +44,7 @@ require (
 	github.com/aymanbagabas/go-pty v0.2.3
 	github.com/creack/pty/v2 v2.0.1
 	github.com/ergochat/readline v0.1.3
-	github.com/qiangli/bash v0.0.0-20261201011819-c783d4052062
+	github.com/qiangli/bash v0.0.0-20261201012621-1e0f072dcd43
 	github.com/qiangli/coreutils v0.0.0-20261126163007-96e079612fa5
 	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.48.0
