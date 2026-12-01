@@ -12,7 +12,7 @@ Go reaches Bash# on three surfaces, and the rows say which one they are about:
 
 Status: `supported` matches Go and is proven; `limited` works with a stated difference; `gap` is not shipped (a defect or a missing feature, with a workaround); `excluded` is refused by design.
 
-32 rows: 19 supported, 3 limited, 3 gap, 7 excluded.
+37 rows: 26 supported, 3 limited, 1 gap, 7 excluded.
 
 ## Mixed
 
@@ -27,8 +27,8 @@ Status: `supported` matches Go and is proven; `limited` works with a stated diff
 | M07 | Address operators | UnaryExpr & and * (assignment through a pointer) | supported | Pointer to a Go binding; assignment through it updates the binding |  |  | `M07.bsh` |
 | M08 | Go statements | GoStmt closure capture | limited | A goroutine started in mixed text receives a snapshot of ordinary Go bindings, so its writes do not reach the parent (Go would print x=9); channels are the synchronization and transfer mechanism | Send the value back on a channel, or put the shared-variable code in a package-led Go unit or a Go island |  | `M08.bsh` |
 | M09 | If statements | IfStmt between shell commands | gap | Top-level Go control-flow blocks are not shipped; they work inside a typed func body | Move the block into a func and call it (bashsharp-tour 03-go/02-funcs), or run the code as a package-led Go unit | `` `}` can only be used to close a block `` | `M09.bsh` |
-| M10 | For statements | RangeClause in a func body | gap | A range loop in a mixed-text func body is not accepted; counted for loops are | Use an indexed for loop, or a package-led Go unit or Go island | `for condition must be a scalar expression` | `M10.bsh` |
-| M11 | Type parameter declarations | TypeConstraint with a union (int \| float64) | gap | Union constraints are rejected at the declaration | Constrain with any or comparable, or use a package-led Go unit or Go island | `` syntax error near unexpected token `float64]' `` | `M11.bsh` |
+| M10 | For statements | RangeClause in a func body | supported | A range loop over a composite literal, written with or without spaces, iterates its elements in a typed func body |  |  | `M10.bsh` |
+| M11 | Type parameter declarations | TypeConstraint with a union (int \| float64) | supported | A union constraint is written as in Go; the bar inside a func type-parameter list is not a pipe, and a type outside the union is refused at the call |  |  | `M11.bsh` |
 | M12 | Selectors | SelectorExpr on a struct value bound at the top level | supported | A field read of a struct value, including inside a typed function or method body, yields the field value |  |  | `M12.bsh` |
 | M13 | Type declarations | TypeDecl (type NAME TYPE) | limited | type NAME TYPE is always a Go declaration in the dialect, so the shell builtin form with two operands now reports an undefined type | command type foo bar (explicit builtin) | `undefined type: bar` | `M13.bsh` |
 | M14 | Comments | Unquoted // at the start of a word | limited | // begins a comment in mixed text even after a shell command; http://x and quoted words stay literal | Quote the word: "//path" |  | `M14.bsh` |
@@ -41,6 +41,11 @@ Status: `supported` matches Go and is proven; `limited` works with a stated diff
 | M21 | Arithmetic operators | QUO on integer operands | supported | Integer division truncates in constants, typed variables, parameters and returns; the result is an int, as in Go |  |  | `M21.bsh` |
 | M22 | Calls | CallExpr with an undeclared callee | supported | A short declaration whose callee does not exist is refused with a positioned diagnostic and non-zero status; the source text is never bound |  | `BASHPP-ECALL-UNDEFINED` | `M22.bsh` |
 | M23 | Calls | CallExpr whose callee declaration was refused | supported | After a declaration is refused (here a non-exhaustive enum switch) a call to it is refused too, not bound as text |  | `BASHPP-ECALL-UNDEFINED` | `M23.bsh` |
+| M24 | Return statements | ExpressionList whose last result is a call | supported | A result list ending in a call, such as return 0, errors.New("odd"), binds each result; the call runs once |  |  | `M24.bsh` |
+| M25 | Composite literals | CompositeLit with spaces as a call argument | supported | []int{1, 2, 3} passed directly to a call is the slice value, with or without spaces after the commas |  |  | `M25.bsh` |
+| M26 | Calls | Argument holding a command substitution | supported | A command substitution in a call argument runs once when the call is evaluated; its output is the argument text |  |  | `M26.bsh` |
+| M27 | Conversions | Conversion as the first operand at the top level | supported | t := int(7) / 2 is evaluated as a Go expression; the conversion is not read as a shell call |  |  | `M27.bsh` |
+| M28 | Variable declarations | VarSpec with an operator expression initializer | supported | var n int = 7 / 2 evaluates the initializer as a Go expression of the declared type |  |  | `M28.bsh` |
 
 ## Unit
 
