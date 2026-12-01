@@ -12,7 +12,7 @@ Go reaches Bash# on three surfaces, and the rows say which one they are about:
 
 Status: `supported` matches Go and is proven; `limited` works with a stated difference; `gap` is not shipped (a defect or a missing feature, with a workaround); `excluded` is refused by design.
 
-32 rows: 19 supported, 3 limited, 3 gap, 7 excluded.
+37 rows: 24 supported, 3 limited, 3 gap, 7 excluded.
 
 ## Mixed
 
@@ -41,6 +41,11 @@ Status: `supported` matches Go and is proven; `limited` works with a stated diff
 | M21 | Arithmetic operators | QUO on integer operands | supported | Integer division truncates in constants, typed variables, parameters and returns; the result is an int, as in Go |  |  | `M21.bsh` |
 | M22 | Calls | CallExpr with an undeclared callee | supported | A short declaration whose callee does not exist is refused with a positioned diagnostic and non-zero status; the source text is never bound |  | `BASHPP-ECALL-UNDEFINED` | `M22.bsh` |
 | M23 | Calls | CallExpr whose callee declaration was refused | supported | After a declaration is refused (here a non-exhaustive enum switch) a call to it is refused too, not bound as text |  | `BASHPP-ECALL-UNDEFINED` | `M23.bsh` |
+| M29 | Variable declarations | Typed initializer under --check | supported | Checking a mixed script rejects a string initializer for int before any command runs |  | `2:13: BASHPP-EASSIGN-TYPE` | `M29.check.bsh` |
+| M30 | Calls | Typed call argument under --check | supported | Checking a mixed script rejects a literal incompatible with the declared parameter |  | `3:10: BASHPP-EARG-TYPE` | `M30.check.bsh` |
+| M31 | Operands | Undeclared scalar return operand under --check | supported | Checking the body of an uncalled typed function reports the undefined operand |  | `2:23: BASHPP-EEXPR-UNDEFINED` | `M31.check.bsh` |
+| M32 | Source file | Shell-only script under --check | supported | Checking ordinary shell syntax succeeds without executing commands |  |  | `M32.check.bsh` |
+| M33 | Variable declarations | Typed statement failure in an executing script | supported | A failing typed initializer sets the statement status and the next command runs by default |  | `BASHPP-EASSIGN-TYPE` | `M33.bsh` |
 
 ## Unit
 
