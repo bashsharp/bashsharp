@@ -9,8 +9,8 @@ toolchain go1.27.4
 
 require (
 	github.com/bashsharp/bashsharp v0.0.0-20261121101805-58fa3c439d06
-	github.com/qiangli/bash v0.0.0-20261121101805-42efe30317c4
-	github.com/qiangli/coreutils v0.0.0-20261121101804-c5832f99ccf6
+	github.com/qiangli/bash v0.0.0-20261204231255-9b47c19eda73
+	github.com/qiangli/coreutils v0.0.0-20261208175013-0894b66d6ffe
 )
 
 require (
@@ -52,7 +52,7 @@ require (
 // the shell and coreutils are certified with.
 replace github.com/ergochat/readline => github.com/qiangli/readline v0.1.4-0.20261013004858-df59d4e258e4
 
-replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261121101804-c5832f99ccf6
+replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261208175013-0894b66d6ffe
 
 // Preserve v0.0.27 width results while deferring Unicode tables until first use.
 // Keep this shell-owned fork local: bsh must not link the yoke module graph.
