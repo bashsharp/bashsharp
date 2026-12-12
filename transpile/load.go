@@ -116,8 +116,16 @@ func loadGoSource(files []front.GoSourceFile, opts front.GoSourceOptions) (*fron
 // host — collect both files and fail as a duplicate main. Explicit --go-file
 // recipes keep their deliberate bypass: a caller that names files has already
 // made the selection.
+//
+// cgo follows the same context: with cgo enabled an `import "C"` file is part
+// of the package and is refused by name; with CGO_ENABLED=0 the toolchain
+// itself leaves that file out (and selects any `//go:build !cgo` fallback),
+// so the package is whatever `go build ./dir` would compile there.
 func goSourcePackageFiles(dir string) ([]string, error) {
-	ctx := build.Default
+	return goSourcePackageFilesIn(build.Default, dir)
+}
+
+func goSourcePackageFilesIn(ctx build.Context, dir string) ([]string, error) {
 	pkg, err := ctx.ImportDir(dir, 0)
 	if err != nil {
 		if _, ok := err.(*build.NoGoError); ok {

@@ -1,6 +1,7 @@
 package transpile
 
 import (
+	"go/build"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -67,9 +68,26 @@ func TestGoSourcePackageFilesRejectsEmptyAndCgo(t *testing.T) {
 	dir := t.TempDir()
 	writeFile(t, filepath.Join(dir, "c.go"),
 		"package main\n\n// #include <stdio.h>\nimport \"C\"\n\nfunc main() {}\n")
-	_, err := goSourcePackageFiles(dir)
+	// build.Default takes CgoEnabled from the caller's CGO_ENABLED, so each
+	// case names the context it is about instead of inheriting the venue's.
+	ctx := build.Default
+	ctx.CgoEnabled = true
+	_, err := goSourcePackageFilesIn(ctx, dir)
 	if err == nil || !strings.Contains(err.Error(), "cgo") {
-		t.Errorf("err = %v, want a cgo refusal", err)
+		t.Errorf("cgo enabled: err = %v, want a cgo refusal", err)
+	}
+	// With cgo disabled the toolchain excludes the file, as `go build` does:
+	// still a refusal, never a load of a package missing its cgo half.
+	ctx.CgoEnabled = false
+	if names, err := goSourcePackageFilesIn(ctx, dir); err == nil {
+		t.Errorf("cgo disabled: selected %q, want a refusal", names)
+	}
+	// A pure-Go fallback is the package `go build` compiles with cgo disabled.
+	writeFile(t, filepath.Join(dir, "nocgo.go"),
+		"//go:build !cgo\n\npackage main\n\nfunc main() {}\n")
+	names, err := goSourcePackageFilesIn(ctx, dir)
+	if err != nil || len(names) != 1 || filepath.Base(names[0]) != "nocgo.go" {
+		t.Errorf("cgo disabled with a !cgo fallback: selected %q, err = %v, want nocgo.go", names, err)
 	}
 }
 

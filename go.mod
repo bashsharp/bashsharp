@@ -14,6 +14,7 @@ require (
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/mattn/go-runewidth v0.0.27 // indirect
 	github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55 // indirect
+	github.com/qiangli/bash/cmd v0.0.0-20261210225215-4c21dd2585a0 // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 // indirect
 	github.com/shirou/gopsutil/v4 v4.26.6 // indirect
@@ -49,3 +50,10 @@ require (
 	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.48.0
 )
+
+// The pure Bash 5.3 drop-in the cli tests build and drive (builtBashBin). It
+// is a main in the engine's separate cmd module, so the tool line is what
+// keeps that module required: without it a standalone (GOWORK=off) build
+// cannot resolve the package and `go mod tidy` would drop the requirement.
+// Pin it to the same commit as github.com/qiangli/bash.
+tool github.com/qiangli/bash/cmd/bash

@@ -58,6 +58,8 @@ github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55/go.mod h1:Om
 github.com/prometheus/client_model v0.0.0-20190812154241-14fe0d1b01d4/go.mod h1:xMI15A0UPsDsEKsMN9yxemIoYk6Tm2C1GtYGdfGttqA=
 github.com/qiangli/bash v0.0.0-20261210225215-4c21dd2585a0 h1:LRwzfc3DkIRoue79+Q1nyYKg7SxZ0uPxhjOe83JaV9k=
 github.com/qiangli/bash v0.0.0-20261210225215-4c21dd2585a0/go.mod h1:ym1L5z/YyX0/X22h8TjjRIU2+qJyHwWHlBcKR/+CX2w=
+github.com/qiangli/bash/cmd v0.0.0-20261210225215-4c21dd2585a0 h1:13Irkqa9D8FWlVkaAJbBXtoFLXWkg1dR6FRw3wZ4XhA=
+github.com/qiangli/bash/cmd v0.0.0-20261210225215-4c21dd2585a0/go.mod h1:gpGiC7Q0r6dg+mrpEKVs6LWwHobr2ZN7Iki4/YGjIt8=
 github.com/qiangli/coreutils v0.0.0-20261211212703-e019dbe0186b h1:SByHFwdjz2p7s+Wr9mcKzQI+sw/FkHJhaZSDxIpY310=
 github.com/qiangli/coreutils v0.0.0-20261211212703-e019dbe0186b/go.mod h1:wYAXDgVw3ZFyeGGEDwlF7j4UPh9Q1hR3o98AVXLupXc=
 github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261211212703-e019dbe0186b h1:brjK31W/BYIJNo1MZVJLSIJbaj0UflK5nDc6LG78Xqw=
