@@ -7,7 +7,7 @@ not a rerun or certification of Bash# language, Go or fence corpora. Candidate:
 bashy `f1bcd711`, sh `74586fde`, coreutils `211789fa`. Profile B: 493/493
 PASS group; full Profile D: 9,270/9,337 PASS group, 4 FAIL, 54 UNRESOLVED,
 9 INSPECT (67 non-passes), no regression. S561 closed engineering, not full
-readiness. [Exact evidence](https://github.com/qiangli/bashy/blob/main/docs/s561/a4-licensed-results.md); [S571 resolution/readiness plan](https://github.com/dhnt/umbrella/blob/main/docs/plan-s571-posix-certification-readiness.md).
+readiness. [Exact evidence](https://github.com/qiangli/bashy/blob/main/docs/s561/a4-licensed-results.md); [S571 resolution/readiness plan](https://github.com/dhnt/bashy/blob/main/docs/plan-s571-posix-certification-readiness.md).
 No POSIX certification award is claimed. The release-tagged and language
 measurements below retain their own dates, candidates and denominators.
 
