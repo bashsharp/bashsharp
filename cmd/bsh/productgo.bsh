@@ -143,7 +143,7 @@ drop_stage() {
 	rm -rf "$stage"
 }
 
-toolchainVersion := "go1.27.4"
+toolchainVersion := "go1.27.5"
 sourceHash := "a9dd82ee8b8089ec69dc90cc8a2d3553839db41b3f01807311507c7fc117a3e0"
 snapshotTag := "bashy_runtime_snapshot"
 anchor := "\tt := &sigtable[sig]\n\tif t.flags&_SigSetStack != 0 {"

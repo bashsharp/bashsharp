@@ -250,7 +250,7 @@ func buildRefGoProductGo(t *testing.T, realGo string, bashModDir string) string 
 	return sharedRefProductGoBin
 }
 
-func requireToolchainGo1274(t *testing.T) (realGo string, realGoroot string, signalUnixBytes []byte, bashModDir string) {
+func requireToolchainGo1275(t *testing.T) (realGo string, realGoroot string, signalUnixBytes []byte, bashModDir string) {
 	t.Helper()
 	var err error
 	realGo, err = exec.LookPath("go")
@@ -261,8 +261,8 @@ func requireToolchainGo1274(t *testing.T) (realGo string, realGoroot string, sig
 	if err != nil {
 		t.Fatalf("go env GOVERSION: %v", err)
 	}
-	if got := strings.TrimSpace(string(verOut)); got != "go1.27.4" {
-		t.Fatalf("productgo test requires go1.27.4, got %q", got)
+	if got := strings.TrimSpace(string(verOut)); got != "go1.27.5" {
+		t.Fatalf("productgo test requires go1.27.5, got %q", got)
 	}
 	rootOut, err := exec.Command(realGo, "env", "GOROOT").Output()
 	if err != nil {
@@ -378,7 +378,7 @@ func filterEnv(base []string, dropKeys ...string) []string {
 	return out
 }
 
-// TestProductGoByteIdenticalToGoReference verifies that for go1.27.4,
+// TestProductGoByteIdenticalToGoReference verifies that for go1.27.5,
 // cmd/bsh/productgo.bsh emits a patched signal_unix.go and overlay.json that
 // are byte-identical to the Go productgo implementation, under both bsh and
 // released bashy --bashsharp, for SDKs both outside and inside GOMODCACHE.
@@ -386,7 +386,7 @@ func TestProductGoByteIdenticalToGoReference(t *testing.T) {
 	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
 		t.Skip("Unix runtime overlay comparison")
 	}
-	realGo, _, origSignalBytes, bashModDir := requireToolchainGo1274(t)
+	realGo, _, origSignalBytes, bashModDir := requireToolchainGo1275(t)
 	bshBin := buildTestBsh(t)
 	goShim := buildRecordingGoShim(t)
 	refProductGoBin := buildRefGoProductGo(t, realGo, bashModDir)
@@ -416,7 +416,7 @@ func TestProductGoByteIdenticalToGoReference(t *testing.T) {
 			}
 			sdkRoot := filepath.Join(rootDir, "sdk-installed")
 			if inModcache {
-				sdkRoot = filepath.Join(modCache, "golang.org", "toolchain@v0.0.1-go1.27.4."+runtime.GOOS+"-"+runtime.GOARCH)
+				sdkRoot = filepath.Join(modCache, "golang.org", "toolchain@v0.0.1-go1.27.5."+runtime.GOOS+"-"+runtime.GOARCH)
 			}
 			writeFakeSDK(t, sdkRoot, origSignalBytes, goShim, inModcache)
 			origInfo, err := os.Stat(filepath.Join(sdkRoot, "src", "runtime", "signal_unix.go"))
@@ -441,7 +441,7 @@ func TestProductGoByteIdenticalToGoReference(t *testing.T) {
 				"TMPDIR="+goTmp,
 				"FAKE_GO_REAL_BIN="+realGo,
 				"FAKE_GOROOT="+sdkRoot,
-				"FAKE_GOVERSION=go1.27.4",
+				"FAKE_GOVERSION=go1.27.5",
 				"FAKE_GOOS="+runtime.GOOS,
 				"FAKE_GOMODCACHE="+modCache,
 				"FAKE_CAPTURE_DIR="+goCapDir,
@@ -477,7 +477,7 @@ func TestProductGoByteIdenticalToGoReference(t *testing.T) {
 						"BASHY_PRODUCTGO_CACHE="+cacheDir,
 						"FAKE_GO_REAL_BIN="+realGo,
 						"FAKE_GOROOT="+sdkRoot,
-						"FAKE_GOVERSION=go1.27.4",
+						"FAKE_GOVERSION=go1.27.5",
 						"FAKE_GOOS="+runtime.GOOS,
 						"FAKE_GOMODCACHE="+modCache,
 						"FAKE_CAPTURE_DIR="+bshCapDir,
@@ -603,13 +603,13 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
 		t.Skip("Unix runtime overlay guards")
 	}
-	realGo, _, origSignalBytes, _ := requireToolchainGo1274(t)
+	realGo, _, origSignalBytes, _ := requireToolchainGo1275(t)
 	bshBin := buildTestBsh(t)
 	goShim := buildRecordingGoShim(t)
 
 	anchor := "\tt := &sigtable[sig]\n\tif t.flags&_SigSetStack != 0 {"
 	if strings.Count(string(origSignalBytes), anchor) != 1 {
-		t.Fatal("expected single anchor in go1.27.4 signal_unix.go")
+		t.Fatal("expected single anchor in go1.27.5 signal_unix.go")
 	}
 
 	runWithSDK := func(t *testing.T, goversion string, signalContent []byte, extraEnv []string, args ...string) (string, error) {
@@ -640,14 +640,14 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 
 	t.Run("wrong-goversion", func(t *testing.T) {
 		out, err := runWithSDK(t, "go1.27.2", origSignalBytes, nil, "build", ".")
-		if err == nil || !strings.Contains(out, "requires go1.27.4, found go1.27.2") {
+		if err == nil || !strings.Contains(out, "requires go1.27.5, found go1.27.2") {
 			t.Fatalf("expected wrong-version rejection, got err=%v out=%q", err, out)
 		}
 	})
 
 	t.Run("missing-anchor", func(t *testing.T) {
 		noAnchor := []byte(strings.Replace(string(origSignalBytes), anchor, "\tt := &sigtable[sig]\n\tif false {", 1))
-		out, err := runWithSDK(t, "go1.27.4", noAnchor, nil, "build", ".")
+		out, err := runWithSDK(t, "go1.27.5", noAnchor, nil, "build", ".")
 		if err == nil || !strings.Contains(out, "anchor not unique") {
 			t.Fatalf("expected missing-anchor rejection, got err=%v out=%q", err, out)
 		}
@@ -655,7 +655,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 
 	t.Run("duplicate-anchor", func(t *testing.T) {
 		dupAnchor := []byte(strings.Replace(string(origSignalBytes), anchor, anchor+"\n"+anchor, 1))
-		out, err := runWithSDK(t, "go1.27.4", dupAnchor, nil, "build", ".")
+		out, err := runWithSDK(t, "go1.27.5", dupAnchor, nil, "build", ".")
 		if err == nil || !strings.Contains(out, "runtime patch anchor not unique") {
 			t.Fatalf("expected duplicate-anchor rejection, got err=%v out=%q", err, out)
 		}
@@ -663,7 +663,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 
 	t.Run("unrecognized-hash-with-single-anchor", func(t *testing.T) {
 		wrongHash := append(append([]byte{}, origSignalBytes...), []byte("\n// extra trailing comment\n")...)
-		out, err := runWithSDK(t, "go1.27.4", wrongHash, nil, "build", ".")
+		out, err := runWithSDK(t, "go1.27.5", wrongHash, nil, "build", ".")
 		if err == nil || !strings.Contains(out, "unrecognized Go runtime source") {
 			t.Fatalf("expected unrecognized-source rejection, got err=%v out=%q", err, out)
 		}
@@ -671,18 +671,18 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 
 	t.Run("trimpath-optout", func(t *testing.T) {
 		for _, bad := range []string{"-trimpath=false", "-trimpath=0", "-trimpath=F", "-trimpath=invalid"} {
-			out, err := runWithSDK(t, "go1.27.4", origSignalBytes, nil, "build", bad, ".")
+			out, err := runWithSDK(t, "go1.27.5", origSignalBytes, nil, "build", bad, ".")
 			if err == nil || !strings.Contains(out, "require -trimpath") {
 				t.Fatalf("flag %s: expected trimpath rejection, got err=%v out=%q", bad, err, out)
 			}
-			outEnv, errEnv := runWithSDK(t, "go1.27.4", origSignalBytes, []string{"GOFLAGS='" + bad + "'"}, "build", ".")
+			outEnv, errEnv := runWithSDK(t, "go1.27.5", origSignalBytes, []string{"GOFLAGS='" + bad + "'"}, "build", ".")
 			if errEnv == nil || !strings.Contains(outEnv, "require -trimpath") {
 				t.Fatalf("GOFLAGS %s: expected trimpath rejection, got err=%v out=%q", bad, errEnv, outEnv)
 			}
 		}
 		// strconv.ParseBool's true spellings stay accepted, as in the Go productgo.
 		for _, good := range []string{"-trimpath=true", "-trimpath=1", "-trimpath=T"} {
-			if out, err := runWithSDK(t, "go1.27.4", origSignalBytes, nil, "build", good, "."); err != nil {
+			if out, err := runWithSDK(t, "go1.27.5", origSignalBytes, nil, "build", good, "."); err != nil {
 				t.Fatalf("flag %s: rejected: %v\n%s", good, err, out)
 			}
 		}
@@ -700,7 +700,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 			{nil, []string{"test", "."}, "only product builds"},
 			{nil, []string{"run", "."}, "only product builds"},
 		} {
-			out, err := runWithSDK(t, "go1.27.4", origSignalBytes, tc.extraEnv, tc.args...)
+			out, err := runWithSDK(t, "go1.27.5", origSignalBytes, tc.extraEnv, tc.args...)
 			if err == nil || !strings.Contains(out, tc.wantSub) {
 				t.Fatalf("args=%q env=%q: want %q, got err=%v out=%q", tc.args, tc.extraEnv, tc.wantSub, err, out)
 			}
@@ -721,7 +721,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 			"PATH="+filepath.Join(sdkRoot, "bin"),
 			"BASHY_PRODUCTGO_CACHE="+filepath.Join(modCache, "subcache"),
 			"FAKE_GOROOT="+sdkRoot,
-			"FAKE_GOVERSION=go1.27.4",
+			"FAKE_GOVERSION=go1.27.5",
 			"FAKE_GOOS="+runtime.GOOS,
 			"FAKE_GOMODCACHE="+modCache,
 		)
@@ -735,7 +735,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 			"PATH="+filepath.Join(sdkRoot, "bin"),
 			"BASHY_PRODUCTGO_CACHE="+goodCache,
 			"FAKE_GOROOT="+sdkRoot,
-			"FAKE_GOVERSION=go1.27.4",
+			"FAKE_GOVERSION=go1.27.5",
 			"FAKE_GOOS="+runtime.GOOS,
 			"FAKE_GOMODCACHE="+modCache,
 		)
@@ -775,7 +775,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 				"PATH="+filepath.Join(sdkRoot, "bin"),
 				"BASHY_PRODUCTGO_CACHE="+cacheDir,
 				"FAKE_GOROOT="+sdkRoot,
-				"FAKE_GOVERSION=go1.27.4",
+				"FAKE_GOVERSION=go1.27.5",
 				"FAKE_GOOS="+runtime.GOOS,
 				"FAKE_GOMODCACHE="+modCache,
 			)
@@ -830,7 +830,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 			"BASHY_EXE="+front,
 			"BASHY_PRODUCTGO_CACHE="+filepath.Join(dir, "cache"),
 			"FAKE_GOROOT="+sdkRoot,
-			"FAKE_GOVERSION=go1.27.4",
+			"FAKE_GOVERSION=go1.27.5",
 			"FAKE_GOOS="+runtime.GOOS,
 			"FAKE_GOMODCACHE="+filepath.Join(dir, "modcache"),
 			"FAKE_CAPTURE_DIR="+capDir,
@@ -844,7 +844,7 @@ func TestProductGoFailClosedGuards(t *testing.T) {
 // TestProductGoWindowsNoOverlay verifies that GOOS=windows uses no Unix
 // runtime overlay (matching Go productgo) and builds cmd/bsh cleanly.
 func TestProductGoWindowsNoOverlay(t *testing.T) {
-	realGo, _, origSignalBytes, _ := requireToolchainGo1274(t)
+	realGo, _, origSignalBytes, _ := requireToolchainGo1275(t)
 	bshBin := buildTestBsh(t)
 	goShim := buildRecordingGoShim(t)
 
@@ -866,7 +866,7 @@ func TestProductGoWindowsNoOverlay(t *testing.T) {
 		"PATH="+filepath.Join(sdkRoot, "bin"),
 		"FAKE_GO_REAL_BIN="+realGo,
 		"FAKE_GOROOT="+sdkRoot,
-		"FAKE_GOVERSION=go1.27.4",
+		"FAKE_GOVERSION=go1.27.5",
 		"FAKE_GOMODCACHE="+filepath.Join(dir, "modcache"),
 		"FAKE_CAPTURE_DIR="+capDir,
 	)
