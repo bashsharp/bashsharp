@@ -5,7 +5,7 @@ module github.com/bashsharp/bashsharp/cmd/bsh
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/bashsharp/bashsharp v0.0.0-20261121101805-58fa3c439d06
