@@ -21,7 +21,7 @@ func TestBshProductInheritedIgnoredSignals(t *testing.T) {
 	if testing.Short() {
 		t.Skip("builds product bsh executable")
 	}
-	requireToolchainGo1274(t)
+	requireToolchainGo1275(t)
 	bootstrapBsh := buildTestBsh(t)
 
 	dir := t.TempDir()
