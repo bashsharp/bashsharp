@@ -9,7 +9,7 @@ toolchain go1.27.5
 
 require (
 	github.com/bashsharp/bashsharp v0.0.0-20261121101805-58fa3c439d06
-	github.com/qiangli/bash v0.0.0-20261204231255-9b47c19eda73
+	github.com/qiangli/bash v0.0.0-20261212090226-c5a33980dc88
 	github.com/qiangli/coreutils v0.0.0-20261209074320-7b202670f63a
 )
 
