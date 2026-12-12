@@ -35,7 +35,7 @@ require (
 replace github.com/ergochat/readline => github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd
 
 // Public dependency replacements are not inherited from imported modules.
-replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261212041739-f4fb238def5b
+replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261212070601-82cebc5bab0d
 
 // The same code as yoke's runewidth fork under bashsharp's own module path
 // (external/runewidth/README.yoke.md), as cmd/bsh pins it.
@@ -45,8 +45,8 @@ require (
 	github.com/aymanbagabas/go-pty v0.2.3
 	github.com/creack/pty/v2 v2.0.1
 	github.com/ergochat/readline v0.1.3
-	github.com/qiangli/bash v0.0.0-20261210225215-4c21dd2585a0
-	github.com/qiangli/coreutils v0.0.0-20261212041739-f4fb238def5b
+	github.com/qiangli/bash v0.0.0-20261212070055-2c5cfdd56ce2
+	github.com/qiangli/coreutils v0.0.0-20261212070601-82cebc5bab0d
 	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.48.0
 )
