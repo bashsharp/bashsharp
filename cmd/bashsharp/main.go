@@ -25,12 +25,12 @@ import (
 	"strings"
 	"text/scanner"
 
+	"github.com/bashsharp/bashsharp/front"
+	"github.com/bashsharp/bashsharp/transpile"
 	"github.com/qiangli/bash/expand"
 	"github.com/qiangli/bash/interp"
 	"github.com/qiangli/bash/polyglot"
 	"github.com/qiangli/bash/syntax"
-	"github.com/bashsharp/bashsharp/front"
-	"github.com/bashsharp/bashsharp/transpile"
 )
 
 // version is the language front's own version; the commit comes from the

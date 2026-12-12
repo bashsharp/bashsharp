@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/bashsharp/bashsharp/front"
 	"github.com/qiangli/bash/lower"
 	"github.com/qiangli/bash/syntax"
-	"github.com/bashsharp/bashsharp/front"
 )
 
 func init() { front.ShellCheck = checkShell }

@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"golang.org/x/sys/windows"
 	"github.com/qiangli/bash/interp"
 	"github.com/qiangli/bash/syntax"
+	"golang.org/x/sys/windows"
 )
 
 // stillActiveExitCode is GetExitCodeProcess's "has not exited" pseudo code
