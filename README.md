@@ -1,5 +1,29 @@
 # Bash#
 
+**dhnt bashy: your tools, apps and team, the same in every AI assistant.**
+Public beta. No POSIX certification claim is made. Start at [dhnt.io](https://dhnt.io/); the whole stack is one clone at [dhnt/bashy](https://github.com/dhnt/bashy).
+
+**This repository: the language that skills and shaped changes are written in.**
+
+| Layer | What it is |
+|---|---|
+| **[bash](https://github.com/qiangli/bash)** | Everything works the same on every computer you own. It is a pure-Go GNU Bash 5.3 with the POSIX utilities in one binary for Windows, macOS and Linux, 86/86 on Bash's own test suite. |
+| **[Bash#](https://github.com/bashsharp/bashsharp)** | A recipe your assistant can both read and run. It is Bash plus typed Go, fenced Python, TypeScript, Rust and others, with contracts that check a model's output, so one file is both script and skill. |
+| **[bashy](https://github.com/qiangli/bashy)** | What you install: every assistant you use gets the same tools and apps, and when something doesn't fit you ask for a change, only your version changes, and undo is one step. bashy's own commands take `--json` and `--dry-run`, every command is also an MCP tool, and `weave` runs agents from several vendors on one repo, each in its own git workspace. |
+| **[outpost](https://github.com/qiangli/outpost)** | Connects your computers and the people you work with, while your apps and files stay on your machines. It is a peer link between your hosts for shared apps, pooled local models and agents that message each other. |
+| **[dhnt](https://github.com/dhnt/dhnt)** | The few words you and your assistants share: yes, no, a name, a value. Behind them are 62 fixed sentences, one command per situation, that any vendor's agent can use. |
+
+**Get started.** Tell your assistant: "Set up bashy from dhnt.io." Then ask it for what you want changed.
+
+Or install it yourself, then preview a script with `bashy --dry-run script.sh` or point two agents at one repo with `bashy weave`:
+
+```sh
+curl -fsSL https://dhnt.io/install.sh | sh                        # macOS / Linux
+& ([scriptblock]::Create((irm https://dhnt.io/install.ps1)))      # Windows PowerShell
+```
+
+## The language
+
 **Bash#** ("bash sharp") is a programming language for agents: *the bash you
 already know, Go where you need types, any fenced language where you need a
 library, and `agentic` where you need a model — with contracts so a model's
