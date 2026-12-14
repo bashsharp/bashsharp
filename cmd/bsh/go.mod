@@ -8,9 +8,9 @@ go 1.27.0
 toolchain go1.27.5
 
 require (
-	github.com/bashsharp/bashsharp v0.0.0-20261121101805-58fa3c439d06
-	github.com/qiangli/bash v0.0.0-20261212090226-c5a33980dc88
-	github.com/qiangli/coreutils v0.0.0-20261209074320-7b202670f63a
+	github.com/bashsharp/bashsharp v0.0.0-20261212110827-bd34ece712c0
+	github.com/qiangli/bash v0.0.0-20261212225403-5f1d513140a3
+	github.com/qiangli/coreutils v0.0.0-20261212145851-3fa704f4af45
 )
 
 require (
@@ -37,12 +37,12 @@ require (
 	github.com/tjfoc/gmsm v1.4.1 // indirect
 	github.com/tklauser/ps v0.0.5-0.20260804061010-39c4acb07b31 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
-	golang.org/x/mod v0.41.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/term v0.47.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
-	golang.org/x/tools v0.51.0 // indirect
+	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/mod v0.42.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/tools v0.52.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20260803160001-6ac0973c030d // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260803160001-6ac0973c030d // indirect
 	lukechampine.com/blake3 v1.4.1 // indirect
@@ -50,10 +50,10 @@ require (
 
 // Fork replaces are not inherited from dependencies; pin the same frozen forks
 // the shell and coreutils are certified with.
-replace github.com/ergochat/readline => github.com/qiangli/readline v0.1.4-0.20261013004858-df59d4e258e4
+replace github.com/ergochat/readline => github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd
 
-replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261209074320-7b202670f63a
+replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261212145851-3fa704f4af45
 
 // Preserve v0.0.27 width results while deferring Unicode tables until first use.
 // Keep this shell-owned fork local: bsh must not link the yoke module graph.
-replace github.com/mattn/go-runewidth => github.com/bashsharp/bashsharp/external/runewidth v0.0.0-20261122160503-f06822e26775
+replace github.com/mattn/go-runewidth => github.com/bashsharp/bashsharp/external/runewidth v0.0.0-20261212110827-bd34ece712c0

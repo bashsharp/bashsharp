@@ -14,7 +14,7 @@ require (
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/mattn/go-runewidth v0.0.27 // indirect
 	github.com/power-devops/perfstat v0.0.0-20240221224432-82ca36839d55 // indirect
-	github.com/qiangli/bash/cmd v0.0.0-20261210225215-4c21dd2585a0 // indirect
+	github.com/qiangli/bash/cmd v0.0.0-20261212225403-5f1d513140a3 // indirect
 	github.com/robfig/cron/v3 v3.0.1 // indirect
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 // indirect
 	github.com/shirou/gopsutil/v4 v4.26.6 // indirect
@@ -35,18 +35,18 @@ require (
 replace github.com/ergochat/readline => github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd
 
 // Public dependency replacements are not inherited from imported modules.
-replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261212090426-53adb2592544
+replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261212145851-3fa704f4af45
 
 // The same code as yoke's runewidth fork under bashsharp's own module path
 // (external/runewidth/README.yoke.md), as cmd/bsh pins it.
-replace github.com/mattn/go-runewidth => github.com/bashsharp/bashsharp/external/runewidth v0.0.0-20261122160503-f06822e26775
+replace github.com/mattn/go-runewidth => github.com/bashsharp/bashsharp/external/runewidth v0.0.0-20261212110827-bd34ece712c0
 
 require (
 	github.com/aymanbagabas/go-pty v0.2.3
 	github.com/creack/pty/v2 v2.0.1
 	github.com/ergochat/readline v0.1.3
-	github.com/qiangli/bash v0.0.0-20261212090226-c5a33980dc88
-	github.com/qiangli/coreutils v0.0.0-20261212090426-53adb2592544
+	github.com/qiangli/bash v0.0.0-20261212225403-5f1d513140a3
+	github.com/qiangli/coreutils v0.0.0-20261212145851-3fa704f4af45
 	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.48.0
 )
