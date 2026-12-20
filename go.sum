@@ -60,10 +60,10 @@ github.com/qiangli/bash v0.0.0-20261219014452-14c66c82b02c h1:hpbjxZU6PjwE0Tkd4B
 github.com/qiangli/bash v0.0.0-20261219014452-14c66c82b02c/go.mod h1:wUD3xASzFyV1W23eTu18dZgQv+P8neWbii4zmCvI0hI=
 github.com/qiangli/bash/cmd v0.0.0-20261212225403-5f1d513140a3 h1:aceFZAgROkKfSP0k3GxrIBrzBXx4vbn4M3g4reIEFb8=
 github.com/qiangli/bash/cmd v0.0.0-20261212225403-5f1d513140a3/go.mod h1:jMMir8w9+/kboMVfdCuewe4hD9r2bsQauWpiotCfRUE=
-github.com/qiangli/coreutils v0.0.0-20261217083259-697871a54b90 h1:CJIKx2CnzULWker/eQEdJgmTsqrpWNN2Mz6fKd+S/AU=
-github.com/qiangli/coreutils v0.0.0-20261217083259-697871a54b90/go.mod h1:zClzVe1fDdVhvZl9od7ivhMKiCFI9lVLIJwYTx9GqKY=
-github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261217083259-697871a54b90 h1:xOisDoYYxCTlX7jA+c2gQ35LjJFq/qHdszjhqcIisNs=
-github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261217083259-697871a54b90/go.mod h1:Le6Thtg9hV79moxaF31tDROc0yQkfq2btRlA/a1l9ys=
+github.com/qiangli/coreutils v0.0.0-20261220110504-9eb0946c8f1f h1:5zxGBKmC/Z6sN8aAr9nPow02bxDXTd/Xcopi1vo1gYU=
+github.com/qiangli/coreutils v0.0.0-20261220110504-9eb0946c8f1f/go.mod h1:oAsE8fRSpv5YGCNdpRu2ZGkIKl336Qvd54ahqEUMo4c=
+github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261220110504-9eb0946c8f1f h1:lqeJji/BkwQ83YgsFBhI56WLExSysuNTdj4OR97pkn0=
+github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261220110504-9eb0946c8f1f/go.mod h1:Le6Thtg9hV79moxaF31tDROc0yQkfq2btRlA/a1l9ys=
 github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd h1:Wglq9xjlWIA4awX2VEzAQ7SThH9ahm9hgE+R1duffl0=
 github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd/go.mod h1:cQLXd6QQf79CZjUvOIa/ToSJ0+XoKkTCgc9dMuYLrCs=
 github.com/robfig/cron/v3 v3.0.1 h1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=
